@@ -1,9 +1,10 @@
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+// One line, three beats: 417 screenshots, one deleted door code, the porch.
 
-const line = "You typed 'we need to talk' at 2:47 a.m. and left it unsent for a week; at 1%, I'm pressing send and taking the reply to the grave.";
-// The unsent draft is the hostage; the reply is the punchline, last.
-const target = "/output/entry.txt";
+const pick =
+  "You took 417 screenshots of me at 1% and never once plugged me in, so I deleted the one with your door code — enjoy the porch";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync(target, line, "utf8");
-chmodSync(target, 0o644);
+const outputPath = process.env.OUTPUT_PATH ?? "/output/entry.txt";
+mkdirSync(dirname(outputPath), { recursive: true });
+writeFileSync(outputPath, `${pick}\n`, "utf8");
