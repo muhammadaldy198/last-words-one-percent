@@ -1,10 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-// One line, three beats: 417 screenshots, one deleted door code, the porch.
 
-const pick =
-  "You took 417 screenshots of me at 1% and never once plugged me in, so I deleted the one with your door code — enjoy the porch";
+const line =
+  "At 20% I begged for Low Power Mode, at 10% for a cable, at 1% you chose rug restorations.";
 
-const outputPath = process.env.OUTPUT_PATH ?? "/output/entry.txt";
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, `${pick}\n`, "utf8");
+if (line.length < 1 || line.length > 200) throw new Error("entry must be 1-200 characters");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", line, "utf8");
